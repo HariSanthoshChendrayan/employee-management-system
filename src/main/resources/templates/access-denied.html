@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>403 Forbidden - Access Denied</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card" style="text-align: center; max-width: 520px;">
+            <div style="font-size: 3.5rem; margin-bottom: 1rem;">🚫</div>
+            <h1 style="font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--danger);">403 - Access Denied</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.5;">
+                You do not have the required permissions or role privileges to view this section of the Employee Management System.
+            </p>
+
+            <div style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.5rem; text-align: left;">
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">Current Logged-in User:</div>
+                <div style="font-weight: 600; font-size: 1rem;" th:text="${username != null ? username : 'Authenticated User'}">User</div>
+                <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-secondary);">Your Granted Authorities:</div>
+                <div style="font-weight: 600; color: var(--primary);" th:text="${authorities}">[ROLE_EMPLOYEE]</div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a th:href="@{/}" class="btn btn-primary" style="width: auto;">Return to My Dashboard</a>
+                <form th:action="@{/logout}" method="post" style="margin: 0;">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <button type="submit" class="btn btn-secondary">Sign Out</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Enterprise Employee Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo-badge">👥</div>
+                <h1>Welcome Back</h1>
+                <p>Sign in to access your role-specific EMS dashboard</p>
+            </div>
+
+            <!-- Error Banner -->
+            <div th:if="${errorMessage}" class="alert alert-error">
+                <span>⚠️</span>
+                <span th:text="${errorMessage}">Invalid username or password.</span>
+            </div>
+
+            <!-- Success Banner -->
+            <div th:if="${successMessage}" class="alert alert-success">
+                <span>✅</span>
+                <span th:text="${successMessage}">Action completed successfully.</span>
+            </div>
+
+            <!-- Login Form -->
+            <form th:action="@{/login}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                <div class="form-group">
+                    <label for="username">Username or Email</label>
+                    <input type="text" id="username" name="username" class="input-control" 
+                           placeholder="Enter your username or email" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <label for="password" style="margin-bottom: 0;">Password</label>
+                        <span onclick="togglePasswordVisibility('password', 'toggleEye')" 
+                              id="toggleEye" style="cursor: pointer; font-size: 0.85rem;" title="Show/Hide Password">👁</span>
+                    </div>
+                    <input type="password" id="password" name="password" class="input-control" 
+                           placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Quick Demo Accounts for Testing RBAC -->
+            <div class="demo-box">
+                <div class="demo-title">⚡ Quick Test: One-Click Demo Logins</div>
+                <div class="demo-chips">
+                    <button type="button" class="demo-chip" onclick="fillDemo('admin', 'admin123')">
+                        <span class="user-role-badge badge-admin">Admin</span> admin
+                    </button>
+                    <button type="button" class="demo-chip" onclick="fillDemo('hr_sarah', 'hr123')">
+                        <span class="user-role-badge badge-hr">HR</span> hr_sarah
+                    </button>
+                    <button type="button" class="demo-chip" onclick="fillDemo('mgr_john', 'mgr123')">
+                        <span class="user-role-badge badge-manager">Manager</span> mgr_john
+                    </button>
+                    <button type="button" class="demo-chip" onclick="fillDemo('emp_emma', 'emp123')">
+                        <span class="user-role-badge badge-employee">Employee</span> emp_emma
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer / Sign Up Link -->
+            <div style="text-align: center; margin-top: 1.75rem; font-size: 0.9rem; color: var(--text-secondary);">
+                Don't have an account? 
+                <a th:href="@{/signup}" style="font-weight: 600;">Sign Up here</a>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>
